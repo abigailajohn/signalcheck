@@ -32,7 +32,7 @@ After their conversations, founders have to reread every transcript, pull out wh
 - On the landing page, choose **Try it with sample interviews**. This loads 6 synthetic conversations. Click **Analyse 6 conversations**. The run takes about 2–3 minutes on the free tier.
 - Open **Review insights** to see the human checkpoint. Open **From the web** on any finding to try web research.
 - To test at scale, upload the 50 synthetic conversations in [`test/fixtures/conversations-50/`](../test/fixtures/conversations-50). This takes about 20 minutes and close to a full day of the free token budget, so it is best run locally with your own free Groq key.
-- **Shared free tier:** all visitors share one free Groq key, which allows about 5 sample runs a day. If several people run analyses at once, the app shows a countdown and retries automatically. If the daily limit is reached, it says so and keeps finished work, and the run can be resumed the next day. To test without limits from others, run it locally with your own free Groq key (see the README).
+- **Shared free tier:** all visitors share one free Groq key, which allows about 10 sample runs a day (about 5 on the main model, then about 5 on the fallback model). If several people run analyses at once, the app shows a countdown and retries automatically. If the daily limit is reached, it says so and keeps finished work, and the run can be resumed the next day. To test without limits from others, run it locally with your own free Groq key (see the README).
 
 ---
 
@@ -43,9 +43,10 @@ After their conversations, founders have to reread every transcript, pull out wh
 | Model / tool | Provider | Role in the agent | Plan |
 |---|---|---|---|
 | `openai/gpt-oss-120b` (open-weight) | Groq API | Every model stage: reads each conversation into notes and quotes, compares notes across conversations, merges groups, proposes web searches, summarises web results | Groq **free tier** |
+| `openai/gpt-oss-20b` (open-weight) | Groq API | Fallback only: takes over the same stages when the main model reaches its free daily limit. Each request records which model handled it. | Groq **free tier** |
 | Tavily Search API | Tavily | Runs the web searches the founder approves, for one finding at a time | Tavily **free tier** |
 
-No paid credits, paid plans or subscriptions are used at runtime. The model can be swapped through `LLM_MODEL` / `LLM_BASE_URL` for any OpenAI-compatible free tier.
+No paid credits, paid plans or subscriptions are used at runtime. The models can be changed through `LLM_MODEL`, `LLM_FALLBACK_MODELS` and `LLM_BASE_URL` for any OpenAI-compatible free tier.
 
 ### Model requests and tokens per run
 
@@ -71,7 +72,8 @@ For scale: Groq's console shows the projected cost of this run, as if it were on
 ### Free-tier limits the design works within
 
 - Groq free tier for `openai/gpt-oss-120b` (from the Groq console): 30 requests per minute, 1,000 requests per day, 8,000 tokens per minute, 200,000 tokens per day.
-- One sample run (6 conversations plus web research on one finding) uses about 36,000 tokens, so the free tier allows about 5 sample runs a day.
+- `openai/gpt-oss-20b` has the same limits, counted separately.
+- One sample run (6 conversations plus web research on one finding) uses about 36,000 tokens, so the main model allows about 5 sample runs a day, and the fallback about 5 more.
 - Each conversation gets its own request. Comparison runs on short notes, not full transcripts. Requests are paced from the provider's rate-limit headers.
 - Web searches are capped per project (default 15) and per server per day (default 150).
 
@@ -122,7 +124,8 @@ The founder still spends time reviewing, on purpose. What goes away is the rerea
 | Step | Time | Source |
 |---|---|---|
 | Analysis (10 model requests) | about 3.5 minutes | Groq request logs, first to last request |
-| Founder review of the findings | [TODO: time yourself reviewing the 7 findings] | |
+| Founder review of the 7 findings | about 5–6 minutes | Timed by the founder on the live app |
+| **Total, upload to reviewed findings** | **under 10 minutes** | |
 
 Most of the 3.5 minutes is the app pausing to stay inside the free tier's per-minute token limit, not model time.
 
@@ -131,11 +134,12 @@ Most of the 3.5 minutes is the app pausing to stay inside the free tier's per-mi
 | | By hand | With SignalCheck |
 |---|---|---|
 | Reading, extracting, comparing | 2.5–5 hours (1–2 hours per interview hour) | about 10 minutes of waiting (estimate: a 30-minute transcript is about 3 requests, paced for the free tier) |
-| Reviewing findings | included above | [TODO: from the measured review time] |
+| Reviewing findings | included above | about 5–10 minutes (measured 5–6 minutes for 7 findings; review time follows the number of findings, not conversation length) |
 | When findings are ready | next day | same day |
-| **Estimated time saved** | | **[TODO: 2.5–5 hours minus SignalCheck time]** |
+| **Total** | **2.5–5 hours, spread over two days** | **about 15–20 minutes, same day** |
+| **Estimated time saved** | | **about 2 to 4.5 hours per round of 5 conversations** |
 
-**Method and assumptions:** manual time uses published planning estimates, not a timed manual run. SignalCheck analysis time is measured on the short sample conversations and estimated for 30-minute ones. Review time [TODO: measured or estimated]. Transcription time is not included on either side.
+**Method and assumptions:** manual time uses published planning estimates, not a timed manual run. SignalCheck analysis time is measured on the short sample conversations and estimated for 30-minute ones. Review time is measured on the sample run. Transcription time is not included on either side.
 
 **Scaling:** manual work grows with every conversation, and comparing across people grows faster than that. With SignalCheck, the waiting grows with the number of conversations but needs no attention, and review time grows with the number of findings, not the number of conversations.
 
@@ -210,6 +214,7 @@ Computed in code from verified quotes, never taken from the model:
 - **The model can misread evidence,** for example by sorting a statement into the wrong group. That is why every finding is reviewed with its quotes in view.
 - **Anonymisation depends on speaker labels.** Transcripts formatted as "Name: text" anonymise well. Names of other people mentioned in a conversation (colleagues, companies) may not be replaced. The export says this.
 - **Quotes must be verbatim.** Edited or shortened quotes ("…") are rejected, so some real statements may be dropped rather than shown inaccurately.
+- **The fallback model is smaller.** On busy days, findings may come from `openai/gpt-oss-20b`, which can be less precise. Quote checks, counts and confidence work the same way, and AI usage shows which models were used.
 - **The free tier is slow and small at scale.** 50 conversations take about 20 minutes and close to the 200,000 tokens a day the free tier allows, so a run can stop at the daily limit. Finished work is kept, and the run resumes later.
 - **Web results** reflect what a few searches return. They are a starting point, not research, and they are kept apart from customer evidence.
 - **English only** has been tested.
@@ -229,7 +234,7 @@ Computed in code from verified quotes, never taken from the model:
 | The model attributes the interviewer's words to a participant | Quotes spoken by the interviewer are rejected. |
 | The model claims validation or recommends building | Sent back once with the reason. If the claim remains, the sentence is removed. |
 | The model returns malformed output | Schema validation, then one repair attempt, then a clear error. |
-| A rate limit is hit | A countdown, then an automatic retry. A daily limit stops the run with a clear message and keeps finished work. |
+| A rate limit is hit | Per-minute limit: a countdown, then an automatic retry. Daily limit: requests move to the free fallback model. If every model is out, the run stops with a clear message and keeps finished work. |
 | A web source is made up | Only URLs returned by the search are kept. |
 | Nothing useful is found on the web | It says so, with no verdict. |
 | Browser storage is full or blocked | The app keeps working in memory and shows "Not saved in this browser". |

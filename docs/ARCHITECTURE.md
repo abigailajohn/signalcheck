@@ -1,5 +1,9 @@
 # SignalCheck architecture
 
+![SignalCheck architecture](architecture.png)
+
+Source: [architecture.html](architecture.html). Text version below.
+
 ```mermaid
 flowchart TB
   subgraph Browser["Browser (founder's device)"]
@@ -28,7 +32,7 @@ flowchart TB
   P -->|group themes| MG
   R -.->|only when asked| WQ
   R -.->|founder-edited searches| WR
-  EX & SY & MG & WQ & WR --> LLM["Groq free tier<br/>openai/gpt-oss-120b"]
+  EX & SY & MG & WQ & WR --> LLM["Groq free tier<br/>openai/gpt-oss-120b<br/>fallback: openai/gpt-oss-20b at the daily limit"]
   WR --> T["Tavily free tier<br/>web search"]
 ```
 

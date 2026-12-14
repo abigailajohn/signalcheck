@@ -33,7 +33,7 @@ See the [architecture diagram](docs/ARCHITECTURE.md).
 **Key design choices**
 
 - **One agent, fixed stages.** Each stage is a separate short API request driven by the browser, so no request runs long and a stopped run resumes where it left off.
-- **Built for free-tier limits.** Each conversation is read in its own request. Comparison works on short structured notes, not full transcripts. With many conversations, notes are compared in groups of up to 12 people and the groups' themes are merged. Requests are paced from the provider's rate-limit headers. When a limit is hit, the screen shows a countdown and retries; a daily limit stops the run with a clear message and keeps finished work.
+- **Built for free-tier limits.** Each conversation is read in its own request. Comparison works on short structured notes, not full transcripts. With many conversations, notes are compared in groups of up to 12 people and the groups' themes are merged. Requests are paced from the provider's rate-limit headers. When a per-minute limit is hit, the screen shows a countdown and retries. When the main model reaches its daily limit, requests move to a second free model; only if every model is out does the run stop, with a clear message, keeping finished work.
 - **Quotes can't be invented.** The model extracts quotes, the server checks each one exists verbatim in the transcript, and the browser checks again at the exact position before anything is shown. In comparison and merge steps, the model can only cite quote IDs it was given; it never writes quote text.
 - **Numbers come from code, not the model.** Counts are distinct people, not mentions. Confidence follows a fixed rule (see [docs/SUBMISSION.md](docs/SUBMISSION.md#confidence-rule)).
 - **Untrusted input stays data.** Transcript text and web results are wrapped in a random per-request boundary and declared as data. Output is checked for banned claims ("validated", "you should build"…); a failure is sent back once with the reason, then the offending sentence is removed.
@@ -56,6 +56,7 @@ Open http://localhost:3000 and choose **Try it with sample interviews**.
 |---|---|---|
 | `GROQ_API_KEY` | yes | Free key from [console.groq.com](https://console.groq.com/keys). Server-side only. |
 | `LLM_MODEL` | no | Default `openai/gpt-oss-120b`. |
+| `LLM_FALLBACK_MODELS` | no | Used when a model reaches its daily limit. Default `openai/gpt-oss-20b`. Set it empty to turn it off. |
 | `LLM_BASE_URL` | no | Any OpenAI-compatible free-tier endpoint. Default Groq. |
 | `TAVILY_API_KEY` | no | Free key from [tavily.com](https://app.tavily.com) for "From the web". Without it, web research is turned off. |
 | `WEB_SEARCHES_PER_PROJECT` | no | Default 15. |

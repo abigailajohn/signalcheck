@@ -6,8 +6,24 @@ import type { CallLog } from "./types";
 // environment variables only and never leave the server.
 const BASE_URL = process.env.LLM_BASE_URL || "https://api.groq.com/openai/v1";
 const MODEL = process.env.LLM_MODEL || "openai/gpt-oss-120b";
+// Free tiers set daily limits per model. When one model's daily limit is
+// reached, requests move to the next free model instead of stopping the run.
+const MODELS = [
+  MODEL,
+  ...(process.env.LLM_FALLBACK_MODELS ?? "openai/gpt-oss-20b").split(",").map((m) => m.trim()).filter(Boolean),
+].filter((m, i, all) => all.indexOf(m) === i);
+/** Waits longer than this are treated as a daily limit. Matches the browser's own cut-off. */
+const LONG_WAIT_SEC = 120;
+const unavailableUntil = new Map<string, number>();
+
+function availableModel(): string | null {
+  const now = Date.now();
+  return MODELS.find((m) => (unavailableUntil.get(m) ?? 0) <= now) ?? null;
+}
+
 // gpt-oss models reason before answering; keep that short to save tokens.
-const EXTRA: Record<string, unknown> = MODEL.startsWith("openai/gpt-oss") ? { reasoning_effort: "low" } : {};
+const extra = (model: string): Record<string, unknown> =>
+  model.startsWith("openai/gpt-oss") ? { reasoning_effort: "low" } : {};
 
 export class RateLimited extends Error {
   constructor(public retryAfter: number) {
@@ -85,7 +101,8 @@ export async function callJson<T>(o: CallOpts<T>): Promise<CallResult<T>> {
   let lastProblems: string[] = [];
   let lastData: T | null = null;
 
-  for (let attempt = 0; attempt < 2; attempt++) {
+  for (let attempt = 0; attempt < 2; ) {
+    const model = availableModel() ?? MODEL;
     const t0 = Date.now();
     let res: Response;
     try {
@@ -93,12 +110,12 @@ export async function callJson<T>(o: CallOpts<T>): Promise<CallResult<T>> {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
         body: JSON.stringify({
-          model: MODEL,
+          model,
           messages,
           temperature: 0.2,
           max_tokens: o.maxTokens ?? 3000,
           response_format: { type: "json_object" },
-          ...EXTRA,
+          ...extra(model),
         }),
         signal: AbortSignal.timeout(55_000),
       });
@@ -112,7 +129,7 @@ export async function callJson<T>(o: CallOpts<T>): Promise<CallResult<T>> {
       remainingRequests: num(res.headers.get("x-ratelimit-remaining-requests")),
       resetRequestsSec: parseDuration(res.headers.get("x-ratelimit-reset-requests")),
     };
-    const base = { stage: o.stage, participantId: o.participantId, model: MODEL, ms, at: new Date().toISOString() };
+    const base = { stage: o.stage, participantId: o.participantId, model, ms, at: new Date().toISOString() };
 
     if (res.status === 429) {
       const body = await res.text().catch(() => "");
@@ -121,6 +138,10 @@ export async function callJson<T>(o: CallOpts<T>): Promise<CallResult<T>> {
       const entry: CallLog = { ...base, promptTokens: 0, completionTokens: 0, status: "rate_limited" };
       log(entry);
       calls.push(entry);
+      if (wait > LONG_WAIT_SEC || /per day|\b(TPD|RPD)\b/i.test(body)) {
+        unavailableUntil.set(model, Date.now() + Math.min(wait, 86_400) * 1000);
+        if (availableModel()) continue;
+      }
       const err = new RateLimited(Math.min(Math.ceil(wait) + 1, 3600));
       (err as RateLimited & { calls: CallLog[] }).calls = calls;
       throw err;
@@ -129,11 +150,16 @@ export async function callJson<T>(o: CallOpts<T>): Promise<CallResult<T>> {
       const entry: CallLog = { ...base, promptTokens: 0, completionTokens: 0, status: "error" };
       log({ ...entry, http: res.status } as CallLog);
       if (res.status === 413) throw new ModelError("This transcript part is too long for the model.", 413);
+      if (res.status === 404) {
+        unavailableUntil.set(model, Date.now() + 3_600_000);
+        if (availableModel()) continue;
+      }
       if (res.status === 404) throw new ModelError(`The AI model "${MODEL}" was not found. Set LLM_MODEL to a model your provider offers.`, 502);
       if (res.status === 401) throw new ModelError("The AI provider rejected the API key. Check GROQ_API_KEY.", 502);
       throw new ModelError(`The AI provider returned an error (${res.status}).`);
     }
 
+    attempt++;
     const json = await res.json();
     const usage = json.usage ?? {};
     const content: string = json.choices?.[0]?.message?.content ?? "";

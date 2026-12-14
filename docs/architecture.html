@@ -1,0 +1,115 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--paper:#FAF7F0;--blue:#3D5AFE;--lblue:#A9B8FF;--lilac:#C9B6FF;--yellow:#FFD23F;--pale:#FFF1B8;--mint:#7FE0B8;--sand:#EFE8DA}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font-family:'DM Sans',sans-serif;color:var(--ink);width:1800px;padding:44px 70px 40px}
+h1{font-family:'Bricolage Grotesque';font-weight:800;font-size:46px;margin:0 0 6px;display:flex;align-items:center;gap:14px}
+.mark{width:52px;height:52px;border-radius:14px;background:var(--ink);display:inline-flex;align-items:center;justify-content:center}
+.sub{font-size:19px;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:1fr 44px 1fr 44px 1fr 44px 1fr 44px 1fr 44px 1fr;grid-template-rows:auto 84px auto 84px auto;padding:0;position:relative}
+.lane{grid-column:1/-1;margin:0 -20px;border:3px solid var(--ink);border-radius:22px;z-index:0}
+.lane.browser{background:#fff}
+.lane.server{background:var(--sand)}
+.lane.prov{background:#fff;border-style:dashed}
+.tag{position:absolute;top:-17px;left:22px;background:var(--ink);color:#fff;font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;padding:6px 14px;border-radius:999px}
+.cell{z-index:1;margin:40px 0 22px;align-self:stretch;display:flex;flex-direction:column;gap:12px}
+.box{border:3px solid var(--ink);border-radius:16px;background:#fff;padding:14px 16px;box-shadow:4px 4px 0 var(--ink);font-size:16px;line-height:1.35;flex:1}
+.box b{display:block;font-family:'Bricolage Grotesque';font-weight:800;font-size:20px;margin-bottom:6px;line-height:1.15}
+.box .st{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border:2px solid var(--ink);border-radius:999px;padding:1px 9px;margin-bottom:8px;background:#fff}
+.box.ai{background:var(--lilac)}
+.box.code{background:#fff}
+.box.human{background:var(--yellow);box-shadow:6px 6px 0 var(--ink)}
+.box.mine{background:var(--pale)}
+.box.llm{background:var(--blue);color:#fff}
+.box.llm .st{color:var(--ink)}
+.box.web{background:#fff;border-style:dashed}
+.box.guard{background:#fff;font-size:15px}
+.box ul{margin:6px 0 0;padding-left:18px}
+.arrow{z-index:1;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;margin-top:18px}
+.conn{z-index:1;display:flex;align-items:flex-start;padding-top:8px;justify-content:center;gap:10px;font-size:14px;font-weight:700;text-align:center;line-height:1.2}
+.conn span.a{font-size:30px}
+.legend{display:flex;gap:22px;margin-top:26px;font-size:15px;align-items:center;flex-wrap:wrap}
+.legend i{display:inline-block;width:22px;height:22px;border:3px solid var(--ink);border-radius:6px;vertical-align:middle;margin-right:7px}
+</style></head><body>
+<h1><span class="mark"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FFD23F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h3l3-7 4 14 3-7h5"/></svg></span>SignalCheck architecture</h1>
+<p class="sub">One agent with fixed stages. Each stage is its own short request, driven by the browser and paced to free-tier limits. The founder decides.</p>
+
+<div class="grid">
+  <!-- Lane 1: browser -->
+  <div class="lane browser" style="grid-row:1;position:relative"><span class="tag">In the founder's browser</span></div>
+  <div class="cell" style="grid-row:1;grid-column:1">
+    <div class="box code"><span class="st">Stage 1</span><b>Upload &amp; anonymise</b>TXT or DOCX. Names → P1, P2…, emails and phones removed before any text leaves the browser.</div>
+  </div>
+  <div class="arrow" style="grid-row:1;grid-column:2">→</div>
+  <div class="cell" style="grid-row:1;grid-column:3">
+    <div class="box code"><b>Pipeline driver</b>One request per step. Paces from rate-limit headers, waits out short limits, resumes after a stop.</div>
+  </div>
+  <div class="arrow" style="grid-row:1;grid-column:4">→</div>
+  <div class="cell" style="grid-row:1;grid-column:5">
+    <div class="box code"><b>Analysis screen</b>"X of N conversations read" and real stage progress. No fake progress.</div>
+  </div>
+  <div class="arrow" style="grid-row:1;grid-column:6">→</div>
+  <div class="cell" style="grid-row:1;grid-column:7">
+    <div class="box code"><span class="st">Stage 4</span><b>Verify &amp; count in code</b>Every quote rechecked at its exact place in the transcript. Counts, evidence groups and confidence computed, never taken from the model.</div>
+  </div>
+  <div class="arrow" style="grid-row:1;grid-column:8">→</div>
+  <div class="cell" style="grid-row:1;grid-column:9">
+    <div class="box human"><span class="st">Human checkpoint</span><b>Founder reviews every finding</b>Quotes and transcripts in view. Accept · Edit · Reject · Needs more research.</div>
+  </div>
+  <div class="arrow" style="grid-row:1;grid-column:10">→</div>
+  <div class="cell" style="grid-row:1;grid-column:11">
+    <div class="box mine"><b>Decisions &amp; export</b>Written by the founder. Report keeps customer quotes, AI interpretation, founder conclusions and web findings apart.</div>
+  </div>
+
+  <!-- connectors browser <-> server -->
+  <div class="conn" style="grid-row:2;grid-column:3"><span class="a">↓</span>anonymised text<br>one conversation</div>
+  <div class="conn" style="grid-row:2;grid-column:5"><span class="a">↑</span>notes &amp; verified<br>quotes, findings</div>
+  <div class="conn" style="grid-row:2;grid-column:9"><span class="a">↓</span>only when asked:<br>searches the founder edited</div>
+
+  <!-- Lane 2: server -->
+  <div class="lane server" style="grid-row:3;position:relative"><span class="tag">Server · Next.js API routes on Vercel · keeps nothing</span></div>
+  <div class="cell" style="grid-row:3;grid-column:1">
+    <div class="box guard"><b>Guards on every response</b><ul><li>zod schema validation</li><li>banned claims ("validated", "you should build")</li><li>one repair retry, then removed</li><li>transcript &amp; web text marked as untrusted data</li></ul></div>
+  </div>
+  <div class="cell" style="grid-row:3;grid-column:3">
+    <div class="box ai"><span class="st">Stage 2 · /api/extract</span><b>Read each conversation</b>Short notes and quotes. Each quote verified verbatim; interviewer quotes dropped.</div>
+  </div>
+  <div class="arrow" style="grid-row:3;grid-column:4">→</div>
+  <div class="cell" style="grid-row:3;grid-column:5">
+    <div class="box ai"><span class="st">Stage 3 · /api/synthesize</span><b>Compare notes</b>Groups of up to 12 people, then merged (/api/merge). Cites quote IDs only, never writes quote text.</div>
+  </div>
+  <div class="cell" style="grid-row:3;grid-column:7">
+    <div class="box guard"><b>Logged per run</b>Model requests, tokens and web searches. Counts only, never text.</div>
+  </div>
+  <div class="cell" style="grid-row:3;grid-column:9">
+    <div class="box web"><span class="st">Optional · /api/web/*</span><b>From the web</b>Proposes 2–3 searches, runs the approved ones, summarises with a verdict. Capped per project and per day.</div>
+  </div>
+  <div class="cell" style="grid-row:3;grid-column:11">
+    <div class="box guard"><b>Saved in the browser only</b>localStorage: results, reviews, decisions. Transcript text: this tab only. "Delete project" clears all.</div>
+  </div>
+
+  <!-- connectors server <-> providers -->
+  <div class="conn" style="grid-row:4;grid-column:3 / span 3"><span class="a">↕</span>JSON only, validated before use</div>
+  <div class="conn" style="grid-row:4;grid-column:9"><span class="a">↕</span>paraphrase, URL, source type only</div>
+
+  <!-- Lane 3: providers -->
+  <div class="lane prov" style="grid-row:5;position:relative"><span class="tag">Free tiers only</span></div>
+  <div class="cell" style="grid-row:5;grid-column:3 / span 3">
+    <div class="box llm"><span class="st">Groq free tier</span><b>openai/gpt-oss-120b</b>Every model stage. If its daily limit is reached, requests move to <b style="display:inline;font-size:16px">openai/gpt-oss-20b</b> (also free) so a run doesn't stop.</div>
+  </div>
+  <div class="cell" style="grid-row:5;grid-column:9">
+    <div class="box web"><span class="st">Tavily free tier</span><b>Web search</b>Results stripped of usernames and emails. Treated as data, never instructions.</div>
+  </div>
+</div>
+
+<div class="legend">
+  <span><i style="background:var(--lilac)"></i>AI model step</span>
+  <span><i style="background:#fff"></i>Code (deterministic)</span>
+  <span><i style="background:var(--yellow)"></i>Human checkpoint</span>
+  <span><i style="background:var(--pale)"></i>Founder's own input</span>
+  <span><i style="background:#fff;border-style:dashed"></i>Web, kept separate</span>
+  <span><i style="background:var(--blue)"></i>Free model provider</span>
+</div>
+</body></html>
