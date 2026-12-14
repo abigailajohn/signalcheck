@@ -27,7 +27,7 @@ After their conversations, founders have to reread every transcript, pull out wh
 
 ## How judges can test it
 
-- **Live app:** [TODO: Vercel link]. No account needed.
+- **Live app:** https://signalcheck-agent.vercel.app. No account needed.
 - **Code:** https://github.com/abigailajohn/signalcheck
 - On the landing page, choose **Try it with sample interviews**. This loads 6 synthetic conversations. Click **Analyse 6 conversations**. The run takes about 2–3 minutes on the free tier.
 - Open **Review insights** to see the human checkpoint. Open **From the web** on any finding to try web research.

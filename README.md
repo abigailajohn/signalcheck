@@ -4,7 +4,7 @@
 
 Upload your customer conversation transcripts. SignalCheck compares them all, links every finding to the exact words customers used, separates what people already do from what they only say they would do, and leaves every decision to you.
 
-- **Live app:** [TODO: Vercel link]
+- **Live app:** https://signalcheck-agent.vercel.app
 - **Demo video:** [TODO: YouTube or Vimeo link]
 - **Submission docs:** [AI Disclosure, Time-Saved Report, Human Judgment, Responsible AI](docs/SUBMISSION.md)
 
@@ -60,7 +60,7 @@ Open http://localhost:3000 and choose **Try it with sample interviews**.
 | `TAVILY_API_KEY` | no | Free key from [tavily.com](https://app.tavily.com) for "From the web". Without it, web research is turned off. |
 | `WEB_SEARCHES_PER_PROJECT` | no | Default 15. |
 | `WEB_SEARCHES_PER_DAY` | no | Server-wide daily cap. Default 150. |
-| `NEXT_PUBLIC_REPO_URL` | no | GitHub link on the landing page. |
+| `NEXT_PUBLIC_REPO_URL` | no | GitHub link on the landing page. Defaults to this repository. |
 
 Keys are read only on the server and never reach the browser, logs or exports.
 

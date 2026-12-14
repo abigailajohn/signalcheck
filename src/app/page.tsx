@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { Mark } from "@/components/ui";
 
-const REPO = process.env.NEXT_PUBLIC_REPO_URL;
+const REPO = process.env.NEXT_PUBLIC_REPO_URL || "https://github.com/abigailajohn/signalcheck";
 
 const bubble = (side: "left" | "right", rotate: number, extra: CSSProperties = {}): CSSProperties => ({
   alignSelf: side === "left" ? "flex-start" : "flex-end",
