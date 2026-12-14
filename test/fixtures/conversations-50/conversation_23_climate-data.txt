@@ -1,0 +1,25 @@
+Synthetic interview. Not a real person.
+
+Interviewer: What do you work on?
+Bilal Osei: I'm founder at a climate data startup. We're 35 people.
+Interviewer: Tell me about the last time you dealt with a security issue.
+Bilal Osei: Onboarding new engineers takes longer than I'd like. We ship every day, sometimes several times.
+Interviewer: How do you keep track of dependencies today?
+Bilal Osei: I lose a day every month going through vulnerability alerts by hand.
+Interviewer: Who on the team handles this?
+Bilal Osei: We only look at dependency alerts when something breaks.
+Interviewer: What happened after that?
+Bilal Osei: We ship every day, sometimes several times. We rewrote the billing service last year and it's still settling.
+Interviewer: Have you paid for anything to help with this?
+Bilal Osei: We keep a spreadsheet of packages and check it by hand before big releases.
+Interviewer: If a tool helped with this, how would you see it?
+Bilal Osei: We use the free scanner that comes with our CI and read the results when we remember.
+Interviewer: What else is on your mind?
+Bilal Osei: The team is mostly remote, spread over three time zones. We ship every day, sometimes several times.
+Interviewer: Tell me about the last time you dealt with a security issue.
+Bilal Osei: We ship every day, sometimes several times. We've been growing quickly since the last round.
+Interviewer: Go on.
+Bilal Osei: That would be nice to have, honestly.
+Interviewer: Who on the team handles this?
+Bilal Osei: We spent around six thousand on a penetration test before our Series A.
+Interviewer: Thanks, Bilal.

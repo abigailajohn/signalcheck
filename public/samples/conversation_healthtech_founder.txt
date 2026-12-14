@@ -1,0 +1,24 @@
+Synthetic interview. Not a real person.
+
+Interviewer: Can you tell me a bit about your startup?
+Daniel Reyes: We're a healthtech company, seven people. We make scheduling software for physiotherapy clinics. I'm the founder and I still write a fair amount of the code.
+Interviewer: Who handles security on the team?
+Daniel Reyes: Nobody, really. We don't have anyone dedicated to security, so dependency reviews are often neglected. Everyone assumes someone else is looking at it.
+Interviewer: Can you tell me about the last time you looked at your dependencies?
+Daniel Reyes: Honestly, I can't remember a planned review. The last time was when a build failed because a package had been pulled. We patched that one thing and moved on.
+Interviewer: How did that feel?
+Daniel Reyes: Stressful. We lost most of a day. But then we were back to shipping features because the clinics were waiting.
+Interviewer: Do you use any security tools?
+Daniel Reyes: We have the free alerts switched on. I mute most of the emails. There are just too many.
+Interviewer: Have you ever looked at paid options?
+Daniel Reyes: I looked at a couple. They wanted around four hundred dollars a month for our size, and that's more than we spend on our whole hosting bill. The cost is the main reason we haven't bought anything.
+Interviewer: What would make it worth it?
+Daniel Reyes: If a clinic chain demanded it as part of a contract, we'd find the money. Until then it's hard to justify against hiring or marketing.
+Interviewer: Does your health data create any pressure?
+Daniel Reyes: It should. We store appointment notes. I know we should be doing more, I just don't have time and I don't know where to start.
+Interviewer: If someone handed you a tool tomorrow, what would it have to do?
+Daniel Reyes: Tell me what's actually urgent and do the boring part for me. I don't want another dashboard to check.
+Interviewer: Anything you've tried that didn't work?
+Daniel Reyes: I once blocked out a day a month for "security day". It lasted two months.
+Interviewer: Thanks, Daniel. That's everything from me.
+Daniel Reyes: No problem.

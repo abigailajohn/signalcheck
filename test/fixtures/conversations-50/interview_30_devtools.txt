@@ -1,0 +1,23 @@
+Synthetic interview. Not a real person.
+
+Interviewer: What do you work on?
+Goran Tanaka: I'm founder at a devtools startup. We're 40 people.
+Interviewer: Tell me about the last time you dealt with a security issue.
+Goran Tanaka: Most of our code is TypeScript with a bit of Python for data jobs. The team is mostly remote, spread over three time zones.
+Interviewer: How do you keep track of dependencies today?
+Goran Tanaka: We rewrote the billing service last year and it's still settling. The team is mostly remote, spread over three time zones.
+Interviewer: Who on the team handles this?
+Goran Tanaka: I lose a day every month going through vulnerability alerts by hand.
+Interviewer: What happened after that?
+Goran Tanaka: We ship every day, sometimes several times. We rewrote the billing service last year and it's still settling.
+Interviewer: Have you paid for anything to help with this?
+Goran Tanaka: We've been growing quickly since the last round. Most of our code is TypeScript with a bit of Python for data jobs.
+Interviewer: If a tool helped with this, how would you see it?
+Goran Tanaka: Last quarter a vulnerable package went to production and nobody noticed for a month.
+Interviewer: What else is on your mind?
+Goran Tanaka: We copy answers from old security questionnaires into new ones.
+Interviewer: Tell me about the last time you dealt with a security issue.
+Goran Tanaka: We keep a spreadsheet of packages and check it by hand before big releases.
+Interviewer: Go on.
+Goran Tanaka: I'd sign up for a trial, sure. Whether we'd keep it is another question.
+Interviewer: Thanks, Goran.

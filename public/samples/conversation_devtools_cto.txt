@@ -1,0 +1,23 @@
+Synthetic interview. Not a real person.
+
+Interviewer: What do you work on?
+Sam Adeyemi: I'm CTO at a developer tools startup. We make a testing library and a hosted dashboard. Eleven people.
+Interviewer: How important is security for you right now?
+Sam Adeyemi: Honestly, we only think about security when customers ask about it. Our users are developers, and until recently nobody asked.
+Interviewer: What changed?
+Sam Adeyemi: We started selling to mid-sized companies. Their procurement teams send security reviews. The first one took us a month and we nearly lost the deal because of it.
+Interviewer: What did you do after that?
+Sam Adeyemi: I wrote a security page for our website and a short policy document. I reused most of it for the next three reviews.
+Interviewer: Who handles dependencies?
+Sam Adeyemi: Whoever touches that part of the code. At my last company there was a security engineer, and I didn't realise how much invisible work she was doing until I didn't have one.
+Interviewer: Do you use any tools?
+Sam Adeyemi: The free scanners that come with our CI. We look at the results when we remember.
+Interviewer: Have you paid for anything security related?
+Sam Adeyemi: Not yet. We'd rather spend on hiring.
+Interviewer: If a tool did dependency checks and helped with those reviews, how would you see it?
+Sam Adeyemi: It would be nice to have. I can imagine using it, especially before a big deal. Whether I'd pay every month when nobody's asking is another question.
+Interviewer: What would make you pay?
+Sam Adeyemi: If a customer required it, or if it shortened a sales cycle. Something I can tie to revenue.
+Interviewer: Anything else on your mind?
+Sam Adeyemi: Our users are developers, so if we ever had a public incident it would hurt us more than most. I know that. It still doesn't get prioritised.
+Interviewer: Thanks, Sam.

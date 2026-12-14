@@ -1,0 +1,17 @@
+Synthetic interview. Not a real person.
+
+Interviewer: What do you work on?
+Lena Haddad: I'm head of engineering at a climate data startup. We're 19 people.
+Interviewer: Tell me about the last time you dealt with a security issue.
+Lena Haddad: We ship every day, sometimes several times. The team is mostly remote, spread over three time zones.
+Interviewer: How do you keep track of dependencies today?
+Lena Haddad: We've been growing quickly since the last round. Most of our code is TypeScript with a bit of Python for data jobs.
+Interviewer: Who on the team handles this?
+Lena Haddad: Most of our code is TypeScript with a bit of Python for data jobs. We've been growing quickly since the last round.
+Interviewer: What happened after that?
+Lena Haddad: Security isn't really a problem for us. Our customers never ask about it.
+Interviewer: Have you paid for anything to help with this?
+Lena Haddad: We rewrote the billing service last year and it's still settling. Onboarding new engineers takes longer than I'd like.
+Interviewer: If a tool helped with this, how would you see it?
+Lena Haddad: We already have a tool for this and it works fine.
+Interviewer: Thanks, Lena.

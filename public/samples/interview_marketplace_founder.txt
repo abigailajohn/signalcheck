@@ -1,0 +1,22 @@
+Synthetic interview. Not a real person.
+
+Interviewer: Tell me about your business.
+Lena Fischer: We run a marketplace for second-hand camera gear. I'm the founder. Nine people, four engineers.
+Interviewer: How does your team deal with security?
+Lena Fischer: Nobody on the team is responsible for it. The engineers patch things when GitHub shouts loudly enough, and I hope for the best.
+Interviewer: When did you last have a security problem?
+Lena Fischer: We had a scare last year. A seller's account was taken over and they listed fake items. It wasn't a dependency issue, it was password reuse, but it made me realise how little we look at any of this.
+Interviewer: What changed after that?
+Lena Fischer: We added two-factor login for sellers. That's about it.
+Interviewer: Are you planning anything else?
+Lena Fischer: We're planning to add automated dependency checks next quarter. It's on the roadmap. It was also on the roadmap last quarter.
+Interviewer: Why did it slip?
+Lena Fischer: Features that make money always win. That's just how it is at our size.
+Interviewer: Have you looked at paying for help?
+Lena Fischer: I priced a few tools. Most are built for big companies, and the prices show it. Anything over a hundred a month is hard for us to justify right now.
+Interviewer: What would an ideal solution look like for you?
+Lena Fischer: Something that just runs and only bothers us when it matters. It sounds useful in theory, and I'd probably give it a go if it were cheap. But I've said that about a lot of tools.
+Interviewer: How would you know it was worth keeping?
+Lena Fischer: If my engineers stopped complaining about alert noise and nothing bad happened. That's a low bar, I know.
+Interviewer: Thanks, Lena.
+Lena Fischer: Thanks for asking about this, it's a good nudge.

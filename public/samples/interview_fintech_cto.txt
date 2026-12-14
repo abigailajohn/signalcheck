@@ -1,0 +1,25 @@
+Synthetic interview. Not a real person.
+
+Interviewer: Thanks for making time. Could you start by telling me about your company and your role?
+Maya Okafor: Sure. I'm Maya, CTO at a fintech startup. We're twelve people, eight of them engineers. We build reconciliation software for small accounting firms.
+Interviewer: How does security fit into your work today?
+Maya Okafor: Security is a major priority for our company. We handle financial data, so we can't be careless. That said, it's mostly me doing it on top of everything else.
+Interviewer: What does that look like in practice?
+Maya Okafor: We spend several hours every month manually checking our dependencies. I go through the lock files, look at the advisories that GitHub flags, and decide what to upgrade. It's tedious and I usually do it on a Friday afternoon.
+Interviewer: When did you last do that?
+Maya Okafor: Two weeks ago, I think. It took most of an afternoon because one upgrade broke our test suite and I had to roll it back.
+Interviewer: Has anything ever pushed you to do more?
+Maya Okafor: Yes. Last year a bank we were selling to sent us a 90-question security questionnaire. That was the first time we wrote down any of our processes. We spent about three weeks answering it, and honestly some answers were aspirational.
+Interviewer: What happened with that deal?
+Maya Okafor: We got it, eventually. But it showed me how much of our security lives in my head.
+Interviewer: Do you use any tools for this today?
+Maya Okafor: Just the free Dependabot alerts. We tried a paid scanner on a trial once but the alerts were so noisy that nobody looked at them after the first week.
+Interviewer: If there were a tool that handled dependency checks for a team like yours, what would you think?
+Maya Okafor: I'd probably try an automated tool if it didn't flood us with alerts. If it told me the three things that actually matter this week, that would be useful.
+Interviewer: Would you pay for something like that?
+Maya Okafor: Hard to say. It would depend on the price and whether it replaces my Friday afternoons. I'd have to see it work first.
+Interviewer: Who would make that decision?
+Maya Okafor: Me and our CEO. Anything over a few hundred a month needs their sign-off.
+Interviewer: Is there anything else about security that worries you?
+Maya Okafor: Mostly that I'm a single point of failure. If I'm on holiday, nobody checks anything.
+Interviewer: Thank you, that's really helpful.

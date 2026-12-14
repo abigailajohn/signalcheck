@@ -1,0 +1,19 @@
+Synthetic interview. Not a real person.
+
+Interviewer: What do you work on?
+Tomi Silva: I'm co-founder at a legal tech startup. We're 27 people.
+Interviewer: Tell me about the last time you dealt with a security issue.
+Tomi Silva: We ship every day, sometimes several times. The team is mostly remote, spread over three time zones.
+Interviewer: How do you keep track of dependencies today?
+Tomi Silva: Last quarter a vulnerable package went to production and nobody noticed for a month.
+Interviewer: Who on the team handles this?
+Tomi Silva: Nobody on the team owns security. It falls to whoever is least busy.
+Interviewer: What happened after that?
+Tomi Silva: We use the free scanner that comes with our CI and read the results when we remember.
+Interviewer: Have you paid for anything to help with this?
+Tomi Silva: We keep a spreadsheet of packages and check it by hand before big releases.
+Interviewer: If a tool helped with this, how would you see it?
+Tomi Silva: It sounds useful. I can imagine using it before a big customer deal.
+Interviewer: What else is on your mind?
+Tomi Silva: We ship every day, sometimes several times. The team is mostly remote, spread over three time zones.
+Interviewer: Thanks, Tomi.

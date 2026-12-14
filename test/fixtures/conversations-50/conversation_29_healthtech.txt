@@ -1,0 +1,23 @@
+Synthetic interview. Not a real person.
+
+Interviewer: What do you work on?
+Mateo Novak: I'm CTO at a healthtech startup. We're 10 people.
+Interviewer: Tell me about the last time you dealt with a security issue.
+Mateo Novak: We've been growing quickly since the last round. Most of our code is TypeScript with a bit of Python for data jobs.
+Interviewer: How do you keep track of dependencies today?
+Mateo Novak: Our dependencies are years out of date and I'm scared to touch them.
+Interviewer: Who on the team handles this?
+Mateo Novak: I lose a day every month going through vulnerability alerts by hand.
+Interviewer: What happened after that?
+Mateo Novak: The team is mostly remote, spread over three time zones. We've been growing quickly since the last round.
+Interviewer: Have you paid for anything to help with this?
+Mateo Novak: We copy answers from old security questionnaires into new ones.
+Interviewer: If a tool helped with this, how would you see it?
+Mateo Novak: We keep a spreadsheet of packages and check it by hand before big releases.
+Interviewer: What else is on your mind?
+Mateo Novak: If something did this automatically I would probably try it.
+Interviewer: Tell me about the last time you dealt with a security issue.
+Mateo Novak: Most of our code is TypeScript with a bit of Python for data jobs. Onboarding new engineers takes longer than I'd like.
+Interviewer: Go on.
+Mateo Novak: We've been growing quickly since the last round. The team is mostly remote, spread over three time zones.
+Interviewer: Thanks, Mateo.

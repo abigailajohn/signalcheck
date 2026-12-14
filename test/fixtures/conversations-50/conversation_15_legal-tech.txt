@@ -1,0 +1,21 @@
+Synthetic interview. Not a real person.
+
+Interviewer: What do you work on?
+Mateo Okafor: I'm lead developer at a legal tech startup. We're 22 people.
+Interviewer: Tell me about the last time you dealt with a security issue.
+Mateo Okafor: I lose a day every month going through vulnerability alerts by hand.
+Interviewer: How do you keep track of dependencies today?
+Mateo Okafor: We ship every day, sometimes several times. We rewrote the billing service last year and it's still settling.
+Interviewer: Who on the team handles this?
+Mateo Okafor: Security reviews from customers take us weeks every time.
+Interviewer: What happened after that?
+Mateo Okafor: We've been growing quickly since the last round. Onboarding new engineers takes longer than I'd like.
+Interviewer: Have you paid for anything to help with this?
+Mateo Okafor: We keep a spreadsheet of packages and check it by hand before big releases.
+Interviewer: If a tool helped with this, how would you see it?
+Mateo Okafor: We use the free scanner that comes with our CI and read the results when we remember.
+Interviewer: What else is on your mind?
+Mateo Okafor: I'd sign up for a trial, sure. Whether we'd keep it is another question.
+Interviewer: Tell me about the last time you dealt with a security issue.
+Mateo Okafor: We spent around six thousand on a penetration test before our Series A.
+Interviewer: Thanks, Mateo.

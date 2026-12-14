@@ -1,0 +1,19 @@
+Synthetic interview. Not a real person.
+
+Interviewer: What do you work on?
+Rosa Reyes: I'm founder at a logistics startup. We're 26 people.
+Interviewer: Tell me about the last time you dealt with a security issue.
+Rosa Reyes: I wouldn't pay for this. The free tools are good enough for a team our size.
+Interviewer: How do you keep track of dependencies today?
+Rosa Reyes: Onboarding new engineers takes longer than I'd like. Most of our code is TypeScript with a bit of Python for data jobs.
+Interviewer: Who on the team handles this?
+Rosa Reyes: We ship every day, sometimes several times. Onboarding new engineers takes longer than I'd like.
+Interviewer: What happened after that?
+Rosa Reyes: We rewrote the billing service last year and it's still settling. We've been growing quickly since the last round.
+Interviewer: Have you paid for anything to help with this?
+Rosa Reyes: We ship every day, sometimes several times. The team is mostly remote, spread over three time zones.
+Interviewer: If a tool helped with this, how would you see it?
+Rosa Reyes: Security isn't really a problem for us. Our customers never ask about it.
+Interviewer: What else is on your mind?
+Rosa Reyes: We've been growing quickly since the last round. We rewrote the billing service last year and it's still settling.
+Interviewer: Thanks, Rosa.

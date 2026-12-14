@@ -1,0 +1,25 @@
+Synthetic interview. Not a real person.
+
+Interviewer: What do you work on?
+Wen Ito: I'm co-founder at a legal tech startup. We're 11 people.
+Interviewer: Tell me about the last time you dealt with a security issue.
+Wen Ito: The team is mostly remote, spread over three time zones. We've been growing quickly since the last round.
+Interviewer: How do you keep track of dependencies today?
+Wen Ito: We ship every day, sometimes several times. The team is mostly remote, spread over three time zones.
+Interviewer: Who on the team handles this?
+Wen Ito: Last quarter a vulnerable package went to production and nobody noticed for a month.
+Interviewer: What happened after that?
+Wen Ito: Onboarding new engineers takes longer than I'd like. We ship every day, sometimes several times.
+Interviewer: Have you paid for anything to help with this?
+Wen Ito: Our dependencies are years out of date and I'm scared to touch them.
+Interviewer: If a tool helped with this, how would you see it?
+Wen Ito: We copy answers from old security questionnaires into new ones.
+Interviewer: What else is on your mind?
+Wen Ito: We keep a spreadsheet of packages and check it by hand before big releases.
+Interviewer: Tell me about the last time you dealt with a security issue.
+Wen Ito: Most of our code is TypeScript with a bit of Python for data jobs. We've been growing quickly since the last round.
+Interviewer: Go on.
+Wen Ito: If something did this automatically I would probably try it.
+Interviewer: Who on the team handles this?
+Wen Ito: We ship every day, sometimes several times. The team is mostly remote, spread over three time zones.
+Interviewer: Thanks, Wen.

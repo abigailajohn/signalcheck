@@ -1,0 +1,21 @@
+Synthetic interview. Not a real person.
+
+Interviewer: What do you work on?
+Rosa Tanaka: I'm founder at a climate data startup. We're 15 people.
+Interviewer: Tell me about the last time you dealt with a security issue.
+Rosa Tanaka: We rewrote the billing service last year and it's still settling. The team is mostly remote, spread over three time zones.
+Interviewer: How do you keep track of dependencies today?
+Rosa Tanaka: I lose a day every month going through vulnerability alerts by hand.
+Interviewer: Who on the team handles this?
+Rosa Tanaka: Most of our code is TypeScript with a bit of Python for data jobs. We've been growing quickly since the last round.
+Interviewer: What happened after that?
+Rosa Tanaka: Most of our code is TypeScript with a bit of Python for data jobs. The team is mostly remote, spread over three time zones.
+Interviewer: Have you paid for anything to help with this?
+Rosa Tanaka: We ship every day, sometimes several times. The team is mostly remote, spread over three time zones.
+Interviewer: If a tool helped with this, how would you see it?
+Rosa Tanaka: Security reviews from customers take us weeks every time.
+Interviewer: What else is on your mind?
+Rosa Tanaka: We rewrote the billing service last year and it's still settling. Onboarding new engineers takes longer than I'd like.
+Interviewer: Tell me about the last time you dealt with a security issue.
+Rosa Tanaka: It sounds useful. I can imagine using it before a big customer deal.
+Interviewer: Thanks, Rosa.

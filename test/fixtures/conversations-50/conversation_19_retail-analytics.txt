@@ -1,0 +1,19 @@
+Synthetic interview. Not a real person.
+
+Interviewer: What do you work on?
+Rosa Byrne: I'm head of engineering at a retail analytics startup. We're 4 people.
+Interviewer: Tell me about the last time you dealt with a security issue.
+Rosa Byrne: We rewrote the billing service last year and it's still settling. Onboarding new engineers takes longer than I'd like.
+Interviewer: How do you keep track of dependencies today?
+Rosa Byrne: Security reviews from customers take us weeks every time.
+Interviewer: Who on the team handles this?
+Rosa Byrne: We've been growing quickly since the last round. We rewrote the billing service last year and it's still settling.
+Interviewer: What happened after that?
+Rosa Byrne: I lose a day every month going through vulnerability alerts by hand.
+Interviewer: Have you paid for anything to help with this?
+Rosa Byrne: We've been growing quickly since the last round. Most of our code is TypeScript with a bit of Python for data jobs.
+Interviewer: If a tool helped with this, how would you see it?
+Rosa Byrne: If something did this automatically I would probably try it.
+Interviewer: What else is on your mind?
+Rosa Byrne: We ship every day, sometimes several times. The team is mostly remote, spread over three time zones.
+Interviewer: Thanks, Rosa.

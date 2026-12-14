@@ -1,0 +1,21 @@
+Synthetic interview. Not a real person.
+
+Interviewer: Can you introduce yourself and the company?
+Tom Becker: I'm Tom, CTO at an edtech startup. We sell a reading platform to primary schools. Eighteen people, ten in engineering.
+Interviewer: How does security work at your company?
+Tom Becker: Most of our security work is driven by what schools ask for. Every new school district sends a data protection questionnaire, and we prioritise whatever it asks about.
+Interviewer: Can you give me an example?
+Tom Becker: Last spring a district asked whether we'd had an external penetration test. We hadn't. We paid an outside firm about twelve thousand euros to do one so we could answer yes.
+Interviewer: How did that go?
+Tom Becker: It was useful, actually. They found two real issues, one of them in an old dependency we didn't know we still used. But it's a snapshot. Six months later the report is out of date.
+Interviewer: Do you do anything continuously?
+Tom Becker: We pay for a dependency scanning service, roughly two hundred a month. It runs on every pull request. The engineers find it annoying but it catches things.
+Interviewer: Who looks at the results?
+Tom Becker: One of our senior engineers owns it. It's about a fifth of her time. That's the closest thing we have to a security person.
+Interviewer: What's still hard?
+Tom Becker: Answering the questionnaires. Every district asks the same things in different words, and pulling the evidence together takes days.
+Interviewer: If a new tool came along for dependency security, would you consider it?
+Tom Becker: We already pay for one, so it would have to replace it and do more. I wouldn't add a second tool.
+Interviewer: What would "more" look like?
+Tom Becker: Help with the questionnaires. If it could show a district exactly what we check and when, that would save us a lot of time.
+Interviewer: Thanks, Tom. Very helpful.

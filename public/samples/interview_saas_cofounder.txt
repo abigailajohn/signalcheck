@@ -1,0 +1,21 @@
+Synthetic interview. Not a real person.
+
+Interviewer: What does your company do?
+Priya Nair: We're a B2B SaaS for event organisers, ticketing and check-in. I'm a co-founder and I look after engineering. We're fifteen people.
+Interviewer: How do you approach application security today?
+Priya Nair: Reactively, if I'm honest. We only check dependencies when something goes wrong. A customer reports something, or a build breaks, and then we look.
+Interviewer: Can you walk me through the last time that happened?
+Priya Nair: A few months ago a security researcher emailed us about an outdated library in our check-in app. We fixed it in two days. Afterwards we said we'd set up a proper process, but nobody owns it, so it never happened.
+Interviewer: Why does nobody own it?
+Priya Nair: Everyone is already stretched. My co-founder thinks it's my job, I think it's a team job, and in the end it's nobody's job.
+Interviewer: Have you spent money on security?
+Priya Nair: No. We've talked about a penetration test, but the quotes we got were ten to fifteen thousand. For us that's a junior hire for a few months. Cost is the main barrier, definitely.
+Interviewer: What would you do if you had a tool for dependency checks?
+Priya Nair: I'd try it. I'll sign up for a trial of anything that promises to make this less painful. Whether we'd keep paying is another question.
+Interviewer: What would decide that?
+Priya Nair: If it saved real engineering time and didn't need someone to babysit it. We tried setting up an open-source scanner in CI and it failed builds for things that didn't matter, so we turned it off.
+Interviewer: How did the team react to that?
+Priya Nair: Relief, mostly. Which tells you where security sits in our priorities.
+Interviewer: Do your customers ask about security?
+Priya Nair: Some larger event companies send questionnaires. We fill them in as best we can. It's never stopped a deal so far.
+Interviewer: Thanks, Priya.

@@ -1,0 +1,23 @@
+Synthetic interview. Not a real person.
+
+Interviewer: What do you work on?
+Quinn Haddad: I'm co-founder at an HR software startup. We're 33 people.
+Interviewer: Tell me about the last time you dealt with a security issue.
+Quinn Haddad: I lose a day every month going through vulnerability alerts by hand.
+Interviewer: How do you keep track of dependencies today?
+Quinn Haddad: Last quarter a vulnerable package went to production and nobody noticed for a month.
+Interviewer: Who on the team handles this?
+Quinn Haddad: We use the free scanner that comes with our CI and read the results when we remember.
+Interviewer: What happened after that?
+Quinn Haddad: We copy answers from old security questionnaires into new ones.
+Interviewer: Have you paid for anything to help with this?
+Quinn Haddad: We've been growing quickly since the last round. Most of our code is TypeScript with a bit of Python for data jobs.
+Interviewer: If a tool helped with this, how would you see it?
+Quinn Haddad: If something did this automatically I would probably try it.
+Interviewer: What else is on your mind?
+Quinn Haddad: We already have a tool for this and it works fine.
+Interviewer: Tell me about the last time you dealt with a security issue.
+Quinn Haddad: Security isn't really a problem for us. Our customers never ask about it.
+Interviewer: Go on.
+Quinn Haddad: We ship every day, sometimes several times. Most of our code is TypeScript with a bit of Python for data jobs.
+Interviewer: Thanks, Quinn.

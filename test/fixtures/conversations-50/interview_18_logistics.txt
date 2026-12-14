@@ -1,0 +1,29 @@
+Synthetic interview. Not a real person.
+
+Interviewer: What do you work on?
+Yara Haddad: I'm head of engineering at a logistics startup. We're 30 people.
+Interviewer: Tell me about the last time you dealt with a security issue.
+Yara Haddad: Nobody on the team owns security. It falls to whoever is least busy.
+Interviewer: How do you keep track of dependencies today?
+Yara Haddad: We rewrote the billing service last year and it's still settling. We've been growing quickly since the last round.
+Interviewer: Who on the team handles this?
+Yara Haddad: The team is mostly remote, spread over three time zones. We've been growing quickly since the last round.
+Interviewer: What happened after that?
+Yara Haddad: We only look at dependency alerts when something breaks.
+Interviewer: Have you paid for anything to help with this?
+Yara Haddad: Our biggest customers are mid-sized companies with procurement teams. We've been growing quickly since the last round.
+Interviewer: If a tool helped with this, how would you see it?
+Yara Haddad: I run the audit command manually every Friday and paste the output into a ticket.
+Interviewer: What else is on your mind?
+Yara Haddad: We rewrote the billing service last year and it's still settling. Onboarding new engineers takes longer than I'd like.
+Interviewer: Tell me about the last time you dealt with a security issue.
+Yara Haddad: We use the free scanner that comes with our CI and read the results when we remember.
+Interviewer: Go on.
+Yara Haddad: We've been growing quickly since the last round. Onboarding new engineers takes longer than I'd like.
+Interviewer: Who on the team handles this?
+Yara Haddad: It sounds useful. I can imagine using it before a big customer deal.
+Interviewer: What happened after that?
+Yara Haddad: Honestly it's low on the list. Hiring and sales come first.
+Interviewer: Have you paid for anything to help with this?
+Yara Haddad: I wouldn't pay for this. The free tools are good enough for a team our size.
+Interviewer: Thanks, Yara.

@@ -1,0 +1,23 @@
+Synthetic interview. Not a real person.
+
+Interviewer: What do you work on?
+Mateo Okafor: I'm co-founder at an edtech startup. We're 38 people.
+Interviewer: Tell me about the last time you dealt with a security issue.
+Mateo Okafor: Security reviews from customers take us weeks every time.
+Interviewer: How do you keep track of dependencies today?
+Mateo Okafor: I lose a day every month going through vulnerability alerts by hand.
+Interviewer: Who on the team handles this?
+Mateo Okafor: Onboarding new engineers takes longer than I'd like. We rewrote the billing service last year and it's still settling.
+Interviewer: What happened after that?
+Mateo Okafor: We keep a spreadsheet of packages and check it by hand before big releases.
+Interviewer: Have you paid for anything to help with this?
+Mateo Okafor: We use the free scanner that comes with our CI and read the results when we remember.
+Interviewer: If a tool helped with this, how would you see it?
+Mateo Okafor: If something did this automatically I would probably try it.
+Interviewer: What else is on your mind?
+Mateo Okafor: Security isn't really a problem for us. Our customers never ask about it.
+Interviewer: Tell me about the last time you dealt with a security issue.
+Mateo Okafor: We already have a tool for this and it works fine.
+Interviewer: Go on.
+Mateo Okafor: We've been growing quickly since the last round. We rewrote the billing service last year and it's still settling.
+Interviewer: Thanks, Mateo.
