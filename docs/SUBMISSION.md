@@ -79,9 +79,10 @@ For scale: Groq's console shows the projected cost of this run, as if it were on
 
 | Tool | Used for | Plan |
 |---|---|---|
-| Claude Code (Anthropic) | Writing and testing code, test scripts, synthetic test transcripts, documentation drafts | [TODO: your plan] |
-| [TODO: tool used for the screen designs in `design/`] | UI design mockups | [TODO] |
-| [TODO: any other AI tool, e.g. for the video or diagram] | | |
+| Claude Code (Anthropic) | Writing and testing code, test scripts, synthetic test transcripts, documentation drafts | Claude Pro |
+| Claude Design (Anthropic Labs) | UI design mockups for the six screens | Claude Pro |
+
+Neither tool is part of the running agent. [TODO: add any other AI tool used later, e.g. for the video.]
 
 ### Libraries and services
 
@@ -95,40 +96,48 @@ Next.js, React, zod, mammoth (DOCX text extraction), Google Fonts (Bricolage Gro
 
 Process one round of customer discovery conversations into findings with evidence: read each transcript, pull out key statements, compare across people, find patterns and contradictions, separate behaviour from opinion, and write it up.
 
-### Before: by hand
+### Before: how it was done by hand
 
-1. Reread each transcript and highlight important statements.
-2. Copy quotes into notes, labelled by person.
-3. Group statements into themes across people.
-4. Count how many people support each theme, and whether they act on it or only talk about it.
-5. Look for contradictions and open questions.
-6. Write up findings and decisions.
+This is from the founder's own customer discovery, not a controlled test.
+
+- **5 conversations in one day.** A transcript was saved after each one. There was no time left that day to analyse them.
+- **Analysis the next day.** Rereading the transcripts, then a call with the co-founder to compare what each person said. For conversations that were easy to remember, the discussion went from memory instead of the transcript.
+- **What that costs:** findings arrive a day later, the analysis takes hours, and the conversations remembered best get the most weight. Those are not always the most representative ones.
+
+Published estimates for manual interview analysis are broadly consistent: about **1 to 2 hours of analysis per hour of interview**, not counting transcription. For example, one practitioner reports roughly double the interview length for analysis, cleaning and idea generation ([The 1:10 Ratio](https://medium.com/inclusive-software/the-1-10-ratio-98fb02a84d88)), and another source puts careful reading alone at 30–45 minutes per one-hour transcript, longer to code ([Typeform](https://www.typeform.com/blog/how-to-analyze-interview-data-manual-vs-ai-assisted)). See also [Aha!](https://www.aha.io/roadmapping/guide/how-to-analyze-user-interviews). None of these are controlled studies, so they are treated as estimates.
 
 ### After: with SignalCheck
 
 1. Upload transcripts and fill in the project details.
-2. Wait for the analysis.
+2. Wait for the analysis. This can run right after the last conversation, the same day.
 3. Review each finding against its quotes: accept, edit, reject or flag it.
 4. Write your own decisions and export the report.
 
-The founder still spends time reviewing, on purpose. What goes away is the rereading, copying, sorting and counting.
+The founder still spends time reviewing, on purpose. What goes away is the rereading, copying, sorting, counting and remembering.
 
 ### Results
 
-Same 6 sample conversations, processed both ways.
+**Measured: 6 sample conversations (short, synthetic)**
 
-| Measure | By hand | SignalCheck |
+| Step | Time | Source |
 |---|---|---|
-| Transcripts processed | 6 | 6 |
-| Reading, extracting and comparing | [TODO: measured] | [TODO: measured analysis time] |
-| Reviewing and approving | (included above) | [TODO: measured review time] |
-| Writing up decisions and report | [TODO: measured] | [TODO: measured] |
-| **Total** | [TODO] | [TODO] |
-| **Time saved** | | [TODO] |
+| Analysis (10 model requests) | about 3.5 minutes | Groq request logs, first to last request |
+| Founder review of the findings | [TODO: time yourself reviewing the 7 findings] | |
 
-**Method:** [TODO: who did the manual run, how it was timed, and anything estimated rather than measured. Mark estimates clearly.]
+Most of the 3.5 minutes is the app pausing to stay inside the free tier's per-minute token limit, not model time.
 
-**Scaling:** manual work grows with every conversation, and comparing across people grows faster than that. SignalCheck reads each conversation in about 20 seconds on the free tier, and review time grows with the number of findings, not the number of conversations. [TODO: if you time a 50-conversation run, add it here.]
+**Estimated: one real round of 5 conversations of about 30 minutes each**
+
+| | By hand | With SignalCheck |
+|---|---|---|
+| Reading, extracting, comparing | 2.5–5 hours (1–2 hours per interview hour) | about 10 minutes of waiting (estimate: a 30-minute transcript is about 3 requests, paced for the free tier) |
+| Reviewing findings | included above | [TODO: from the measured review time] |
+| When findings are ready | next day | same day |
+| **Estimated time saved** | | **[TODO: 2.5–5 hours minus SignalCheck time]** |
+
+**Method and assumptions:** manual time uses published planning estimates, not a timed manual run. SignalCheck analysis time is measured on the short sample conversations and estimated for 30-minute ones. Review time [TODO: measured or estimated]. Transcription time is not included on either side.
+
+**Scaling:** manual work grows with every conversation, and comparing across people grows faster than that. With SignalCheck, the waiting grows with the number of conversations but needs no attention, and review time grows with the number of findings, not the number of conversations.
 
 ---
 
